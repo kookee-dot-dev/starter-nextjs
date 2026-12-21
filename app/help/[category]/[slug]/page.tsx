@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { extractHeadings } from '@kookee/react/entry';
 import { TrackedTableOfContents } from '@kookee/react/entry/client';
+import { EntryForms } from '@kookee/react/forms';
 import { HelpArticle, HelpArticleNav, HelpBreadcrumbs } from '@kookee/react/help';
 import { HelpfulVote } from '@kookee/react/help/client';
 import { JsonLd } from '@/components/json-ld';
@@ -51,7 +52,9 @@ export default async function HelpArticlePage({ params }: PageProps<'/help/[cate
           article={article}
           renderLink={renderLink}
         />
-        <HelpArticle article={article} />
+        <EntryForms config={apiKey ? { apiKey } : null} locale={article.locale}>
+          <HelpArticle article={article} />
+        </EntryForms>
         <HelpfulVote entryId={article.id} reactions={article.reactions} config={apiKey ? { apiKey } : null} />
       </article>
       <aside className="site-aside">

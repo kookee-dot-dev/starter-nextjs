@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ChangelogArticle } from '@kookee/react/changelog';
 import { Reactions } from '@kookee/react/entry/client';
+import { EntryForms } from '@kookee/react/forms';
 import { JsonLd } from '@/components/json-ld';
 import { getChangelogEntry, getProject, getPublicApiKey, newestEntries } from '@/lib/kookee';
 import { PLACEHOLDER_PARAM } from '@/lib/params';
@@ -28,7 +29,9 @@ export default async function ChangelogEntryPage({ params }: PageProps<'/changel
     <div className="site-container site-narrow">
       <JsonLd data={entrySeo(entry, project.name).jsonLd} />
       <article className="site-article">
-        <ChangelogArticle entry={entry} showLink />
+        <EntryForms config={apiKey ? { apiKey } : null} locale={entry.locale}>
+          <ChangelogArticle entry={entry} showLink />
+        </EntryForms>
         <Reactions entryId={entry.id} reactions={entry.reactions} config={apiKey ? { apiKey } : null} />
       </article>
     </div>

@@ -10,8 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@kookee/react": "^1.27.0",
-    "@kookee/sdk": "^1.27.0",
+    "@kookee/react": "^1.28.0",
+    "@kookee/sdk": "^1.28.0",
     "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

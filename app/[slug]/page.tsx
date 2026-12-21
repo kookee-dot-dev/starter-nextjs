@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EntryContent } from '@kookee/react/entry';
+import { EntryForms } from '@kookee/react/forms';
 import { JsonLd } from '@/components/json-ld';
-import { getPage, getProject, newestEntries } from '@/lib/kookee';
+import { getPage, getProject, getPublicApiKey, newestEntries } from '@/lib/kookee';
 import { PLACEHOLDER_PARAM } from '@/lib/params';
 import { getPath } from '@/lib/paths';
 import { entryMetadata, entrySeo } from '@/lib/seo';
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: PageProps<'/[slug]'>): Promis
 export default async function KookeePage({ params }: PageProps<'/[slug]'>) {
   const { slug } = await params;
   const [page, project] = await Promise.all([getPage(slug), getProject()]);
+  const apiKey = getPublicApiKey();
   if (!page || !project || !getPath(page)) notFound();
 
   return (
@@ -27,7 +29,9 @@ export default async function KookeePage({ params }: PageProps<'/[slug]'>) {
       <JsonLd data={entrySeo(page, project.name).jsonLd} />
       <article className="site-article">
         <h1 className="site-title">{page.title}</h1>
-        <EntryContent entry={page} className="kookee-typography" />
+        <EntryForms config={apiKey ? { apiKey } : null} locale={page.locale}>
+          <EntryContent entry={page} className="kookee-typography" />
+        </EntryForms>
       </article>
     </div>
   );
